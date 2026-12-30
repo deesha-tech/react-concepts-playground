@@ -441,7 +441,217 @@
           "text": "Wrap the product switch in startTransition so the old product stays on screen while the new one loads, instead of falling back to the skeleton."
         }
       ],
-      "interviewQuestion": "What does the use() hook do in React 19, and why can't you create the promise inside the component that reads it?",
+      "interviewQuestion": "What does the use() API do in React 19, and why can't you create the promise inside the component that reads it?",
+      "videoUrl": null
+    },
+    {
+      "n": 45,
+      "slug": "45-five-searches",
+      "title": "Five Searches for One Word",
+      "category": "Data fetching",
+      "live": true,
+      "pattern": "Debounce, cancel, keep it in the URL",
+      "type": "React Pattern",
+      "summary": "Type \"kurta\" into a shop search and it fires five requests, one per letter. The slow answer for \"k\" arrives last and overwrites the right results. Then debounce the input, cancel stale requests with AbortController, and keep the query, the filter and the page in the URL, so a refresh or a shared link shows the same results.",
+      "concepts": [
+        "Debounce",
+        "AbortController",
+        "useSearchParams",
+        "URL as state",
+        "Pagination"
+      ],
+      "stackblitz": "https://stackblitz.com/github/deesha-tech/react-concepts-playground/tree/main/examples/45-five-searches?file=src/DebouncedSearch.tsx",
+      "github": "https://github.com/deesha-tech/react-concepts-playground/tree/main/examples/45-five-searches",
+      "challenges": [
+        {
+          "level": "Warm-up",
+          "text": "Change the debounce from 350 ms to 1000 ms and type \"kurta\" quickly, then slowly. What does the user feel, and what number would you pick for a real shop?"
+        },
+        {
+          "level": "Core",
+          "text": "Fix the Trap version without debouncing: return a cleanup from its effect that ignores (or aborts) the old request. Do all five requests still run?"
+        },
+        {
+          "level": "Stretch",
+          "text": "Add a sort option (price low to high, high to low) that lives in the URL as ?sort=, survives a refresh and resets to page 1 when it changes."
+        }
+      ],
+      "interviewQuestion": "A search box fires a request on every keystroke and sometimes shows results for an older query. How would you fix it?",
+      "videoUrl": null
+    },
+    {
+      "n": 46,
+      "slug": "46-two-orders",
+      "title": "Two Orders from One Click",
+      "category": "Data fetching",
+      "live": true,
+      "pattern": "Idempotency keys",
+      "type": "React Interview",
+      "summary": "A double-click on \"Place order\", or a retry after a timeout, creates two orders and charges the customer twice. Disabling the button helps, but it can't stop a retry. Then fix it properly: the checkout creates one idempotency key per attempt and sends it as a header, and the server returns the same order for a repeated key.",
+      "concepts": [
+        "Idempotency-Key header",
+        "Retries and timeouts",
+        "Pending state",
+        "crypto.randomUUID()",
+        "Server-side dedupe"
+      ],
+      "stackblitz": "https://stackblitz.com/github/deesha-tech/react-concepts-playground/tree/main/examples/46-two-orders?file=src/IdempotentCheckout.tsx",
+      "github": "https://github.com/deesha-tech/react-concepts-playground/tree/main/examples/46-two-orders",
+      "challenges": [
+        {
+          "level": "Warm-up",
+          "text": "In the Pattern, move newKey() inside placeOrder so every call makes a fresh key. Run \"Simulate a timeout + retry\" again. What happens to the orders table, and why?"
+        },
+        {
+          "level": "Core",
+          "text": "Make the mock server reject a repeated key whose body is different (another total) with a 422, the way real payment APIs do. Show the error in the checkout."
+        },
+        {
+          "level": "Stretch",
+          "text": "Rewrite the Pattern checkout as a React 19 form action with useActionState and useFormStatus, keeping the key. What does the pending state look like now?"
+        }
+      ],
+      "interviewQuestion": "How do you stop a checkout from creating two orders when the user double-clicks or the request is retried?",
+      "videoUrl": null
+    },
+    {
+      "n": 47,
+      "slug": "47-no-token-in-browser",
+      "title": "No Token in the Browser",
+      "category": "Data fetching",
+      "live": true,
+      "pattern": "httpOnly session cookie + CSRF token",
+      "type": "React Interview",
+      "summary": "Keep a login token in localStorage and any script on the page can read it with one line: an XSS bug, a compromised package or a browser extension. Compare it with an httpOnly session cookie set by the server, which scripts can't read, plus a CSRF token on writes. The demo runs in your browser, so the server and the httpOnly cookie are simulated; the localStorage and document.cookie reads are real.",
+      "concepts": [
+        "httpOnly cookies",
+        "XSS",
+        "CSRF tokens",
+        "SameSite",
+        "credentials: include"
+      ],
+      "stackblitz": "https://stackblitz.com/github/deesha-tech/react-concepts-playground/tree/main/examples/47-no-token-in-browser?file=src/CookieSession.tsx",
+      "github": "https://github.com/deesha-tech/react-concepts-playground/tree/main/examples/47-no-token-in-browser",
+      "challenges": [
+        {
+          "level": "Warm-up",
+          "text": "After signing in with the Pattern, open DevTools and run document.cookie in the console. Which cookie do you see, and why is that one safe to expose?"
+        },
+        {
+          "level": "Core",
+          "text": "Change the CSRF cookie in mockServer.ts to SameSite=Strict and explain what that adds, and what it would break for a user arriving from a link in an email."
+        },
+        {
+          "level": "Stretch",
+          "text": "Build the real thing: a tiny Express or Hono server that sets an httpOnly session cookie and checks an X-CSRF-Token header, and point this demo's fetch calls at it with credentials: \"include\". Confirm in DevTools that document.cookie can't see the session."
+        }
+      ],
+      "interviewQuestion": "Where should a React app keep the user's session token, and why not localStorage?",
+      "videoUrl": null
+    },
+    {
+      "n": 48,
+      "slug": "48-three-countries",
+      "title": "One Shop, Three Countries",
+      "category": "UI, routing & testing",
+      "live": true,
+      "pattern": "Store in the URL, Intl for formats",
+      "type": "React Pattern",
+      "summary": "One storefront, three stores: India (en-IN, INR), the UK (en-GB, GBP) and Germany (de-DE, EUR). Glue prices together by hand and you get \"₹1499.00\" and \"€14.99\". Put the store in the URL instead (/in, /uk, /de) and let Intl.NumberFormat and Intl.DateTimeFormat do the formatting: the same kurta reads ₹1,499.00, £14.99 and 14,99 €.",
+      "concepts": [
+        "Intl.NumberFormat",
+        "Intl.DateTimeFormat",
+        "Locale vs currency",
+        "Route params",
+        "lang attribute"
+      ],
+      "stackblitz": "https://stackblitz.com/github/deesha-tech/react-concepts-playground/tree/main/examples/48-three-countries?file=src/stores.ts",
+      "github": "https://github.com/deesha-tech/react-concepts-playground/tree/main/examples/48-three-countries",
+      "challenges": [
+        {
+          "level": "Warm-up",
+          "text": "Add a US store (en-US, USD) to STORES and give every product a US price. How many files did you have to touch?"
+        },
+        {
+          "level": "Core",
+          "text": "Show the saree price in compact notation in the product grid (₹1.2L, £1.2K, 1399 €) with notation: \"compact\", but keep the full price on hover. What does each locale do differently?"
+        },
+        {
+          "level": "Stretch",
+          "text": "Add a /:store/products/:id route whose loader 404s for an unknown product, and a \"relative\" delivery line (\"in 3 days\", \"in 3 Tagen\") with Intl.RelativeTimeFormat."
+        }
+      ],
+      "interviewQuestion": "How would you build one React storefront that serves India, the UK and Germany, with the right prices and dates for each?",
+      "videoUrl": null
+    },
+    {
+      "n": 49,
+      "slug": "49-every-page-pays",
+      "title": "The Chunk Every Page Downloads",
+      "category": "Rendering & performance",
+      "live": true,
+      "pattern": "Lazy-load heavy code, enforce a budget",
+      "type": "React Pattern",
+      "summary": "A validation library imported at the top of a shared module ends up in every page's first load, even though only the checkout form uses it. Move it behind a dynamic import() on the form route, so the bundler splits it into its own chunk, and add a bundle-size budget check that fails the build when the first load grows past the limit. The sizes shown are measured from real builds of this example.",
+      "concepts": [
+        "Dynamic import()",
+        "Code splitting",
+        "Vite build manifest",
+        "Bundle budgets",
+        "CI checks"
+      ],
+      "stackblitz": "https://stackblitz.com/github/deesha-tech/react-concepts-playground/tree/main/examples/49-every-page-pays?file=src/pages/Checkout.tsx",
+      "github": "https://github.com/deesha-tech/react-concepts-playground/tree/main/examples/49-every-page-pays",
+      "challenges": [
+        {
+          "level": "Warm-up",
+          "text": "Run npm run build:trap and node scripts/check-budget.mjs dist-trap in the StackBlitz terminal. Which chunk grew, and by how much?"
+        },
+        {
+          "level": "Core",
+          "text": "Make the whole /checkout route lazy with React Router's lazy route property instead of importing only the schema. Measure again: what moved out of the first load?"
+        },
+        {
+          "level": "Stretch",
+          "text": "Extend check-budget.mjs with a per-route budget: list each dynamic chunk with its own limit, and fail if any one of them grows past it."
+        }
+      ],
+      "interviewQuestion": "Your home page ships a validation library only the checkout uses. How do you find it, fix it, and stop it coming back?",
+      "videoUrl": null
+    },
+    {
+      "n": 50,
+      "slug": "50-deploy-refused",
+      "title": "Deploy Refused",
+      "category": "UI, routing & testing",
+      "live": true,
+      "pattern": "An end-to-end journey as a CI gate",
+      "type": "React Pattern",
+      "summary": "A backend refactor renames one field and every \"Add to cart\" button is disabled. The type check passes and the build passes. A Playwright journey (browse, add to cart, check out) runs in CI before deploy, catches it, and the deploy job never starts. Playwright can't run inside StackBlitz, so the demo mirrors the journey in the page; run the real gate locally with npx playwright test.",
+      "concepts": [
+        "Playwright",
+        "End-to-end tests",
+        "Role-based locators",
+        "GitHub Actions needs:",
+        "Release gates"
+      ],
+      "stackblitz": "https://stackblitz.com/github/deesha-tech/react-concepts-playground/tree/main/examples/50-deploy-refused?file=e2e/journey.spec.ts",
+      "github": "https://github.com/deesha-tech/react-concepts-playground/tree/main/examples/50-deploy-refused",
+      "challenges": [
+        {
+          "level": "Warm-up",
+          "text": "Run npx playwright install chromium and npx playwright test locally, then npm run test:e2e:regression. Read the failure message: which line of the test fails, and what does Playwright say about the button?"
+        },
+        {
+          "level": "Core",
+          "text": "Add a second regression of your own (the cart count stops updating, or the Place order button submits nothing) and a test step that catches it."
+        },
+        {
+          "level": "Stretch",
+          "text": "Make the test fail with a clearer message by checking the button state first with expect(button).toBeEnabled(), and upload the Playwright trace as a CI artifact. Open the trace with npx playwright show-trace."
+        }
+      ],
+      "interviewQuestion": "Unit tests and the type check all pass, but a release still breaks checkout. How do you stop that from reaching users?",
       "videoUrl": null
     }
   ]

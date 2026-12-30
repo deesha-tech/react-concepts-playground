@@ -1,0 +1,39 @@
+{
+  "name": "deesha-50-deploy-refused",
+  "private": true,
+  "version": "1.0.0",
+  "description": "React Concepts Playground · Ep 50 · Deploy Refused, by Deesha Tech Academy",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "test:e2e:regression": "node scripts/e2e-regression.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-router": "8.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4.65.1",
+    "esbuild": "npm:esbuild-wasm@0.28.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "rollup": "npm:@rollup/wasm-node@4.65.1",
+      "esbuild": "npm:esbuild-wasm@0.28.2"
+    }
+  }
+}

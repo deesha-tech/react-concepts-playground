@@ -1,0 +1,28 @@
+/* Styles for this example. Brand chrome lives in shell/shell.css. */
+.demo-note { margin: 0; padding: .7rem 1rem; font-size: .88rem; border-top: 1px solid var(--rule); background: #fbfaf7; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .9rem; }
+.result { flex-basis: 100%; margin: 0; font-size: .86rem; color: var(--navy); }
+.btn-forged { border-style: dashed; }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: .8rem; }
+.panel { border: 1px solid var(--rule); border-radius: 12px; padding: .7rem .8rem; background: var(--white); min-width: 0; }
+.panel-js { border-color: var(--saffron); }
+.panel-title { margin: 0 0 .45rem; font: 700 .72rem var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--slate-strong); }
+.real, .sim-tag { margin-left: .3rem; padding: .05rem .4rem; border-radius: 999px; font: 700 .62rem var(--font-sans); letter-spacing: .04em; }
+.real { background: #fde9c8; color: var(--saffron-ink); }
+.sim-tag { background: var(--paper); color: var(--slate-strong); border: 1px solid var(--rule); }
+.kv { display: grid; gap: .1rem; margin: 0 0 .45rem; font-size: .8rem; }
+.kv code { font: .76rem var(--font-mono); color: var(--slate-strong); }
+.kv b { font: 600 .8rem var(--font-mono); word-break: break-all; color: var(--navy); }
+.jar { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-size: .8rem; }
+.jar li { display: flex; flex-wrap: wrap; gap: .4rem; align-items: baseline; }
+.jar code { font: 600 .78rem var(--font-mono); color: var(--navy); }
+.attack { border: 1px solid #f1c9c4; background: #fff7f5; border-radius: 12px; padding: .7rem .8rem; }
+.attack-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; align-items: center; }
+.attack-head .panel-title { margin: 0; }
+.attack-head .muted { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.btn-attack { border-color: #b42318; color: #b42318; font-weight: 600; }
+.attack-code { margin: .5rem 0; padding: .5rem .6rem; border-radius: 8px; background: #2a1a18; color: #ffd9d2; font: .74rem/1.5 var(--font-mono); overflow-x: auto; }
+.attack-result { margin: 0; font-size: .86rem; }
+.honest { margin: .8rem 0 0; padding: .6rem .8rem; border-left: 3px solid var(--teal); background: #eef7f5; font-size: .82rem; border-radius: 0 8px 8px 0; }
+.honest code { font: .78rem var(--font-mono); }
+@media (max-width: 720px) { .panels { grid-template-columns: 1fr; } .seg-key { display: none; } }

@@ -1,0 +1,26 @@
+/* Styles for this example. Brand chrome lives in shell/shell.css. */
+.demo-note { margin: 0; padding: .7rem 1rem; font-size: .88rem; border-top: 1px solid var(--rule); background: #fbfaf7; }
+.is-loading { opacity: .6; transition: opacity .15s; }
+.store-bar { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; margin-bottom: .8rem; }
+.store-bar select { font: inherit; padding: .4rem .6rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--white); }
+.store-switch { display: flex; flex-wrap: wrap; gap: .4rem; }
+.store-link { padding: .35rem .75rem; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; color: var(--navy); font-size: .86rem; font-weight: 600; background: var(--white); }
+.store-link.active { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.store-link:focus-visible, .store-bar select:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+.url-bar { font-size: .8rem; color: var(--slate-strong); }
+.url-bar code { font: 600 .82rem var(--font-mono); color: var(--navy); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: .1rem .45rem; }
+.grid { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: .6rem; }
+.tile { display: grid; gap: .2rem; padding: .7rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--white); }
+.tile-title { font-size: .86rem; font-weight: 600; color: var(--navy); }
+.tile-price { font: 700 1.05rem var(--font-mono); color: var(--charcoal); }
+.tile-date { font-size: .78rem; color: var(--slate-strong); }
+.compare { width: 100%; border-collapse: collapse; font-size: .86rem; background: var(--white); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.compare caption { text-align: left; font: 700 .72rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--slate-strong); padding-bottom: .4rem; }
+.compare th, .compare td { padding: .45rem .6rem; border-bottom: 1px solid var(--rule); text-align: left; }
+.compare td { font-family: var(--font-mono); white-space: nowrap; }
+.compare thead th { background: var(--paper); font-weight: 600; }
+.compare tbody th { font-weight: 500; color: var(--navy); }
+.compare-date td { font-family: var(--font-sans); }
+.store-error { display: grid; gap: .3rem; padding: .9rem 1rem; border-radius: 12px; background: #fde8e3; color: #9b2c16; font-size: .9rem; margin-bottom: 1rem; }
+.store-error a { color: #9b2c16; font-weight: 600; }
+@media (max-width: 640px) { .seg-key { display: none; } .compare { display: block; overflow-x: auto; } }

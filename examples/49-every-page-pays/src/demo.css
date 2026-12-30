@@ -1,0 +1,42 @@
+/* Styles for this example. Brand chrome lives in shell/shell.css. */
+.demo-note { margin: 0; padding: .7rem 1rem; font-size: .88rem; border-top: 1px solid var(--rule); background: #fbfaf7; }
+.running { margin: 0 0 .7rem; font-size: .82rem; color: var(--slate-strong); }
+.running code, .size-legend code { font: .78rem var(--font-mono); }
+.running-trap b { color: var(--bad); } .running-pattern b { color: var(--teal-deep); }
+.sizes { display: grid; gap: .4rem; margin-bottom: 1rem; padding: .7rem .8rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--white); }
+.size-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 80px; gap: .6rem; align-items: center; opacity: .55; transition: opacity .2s; }
+.size-row.on { opacity: 1; }
+.size-name { font-size: .82rem; font-weight: 600; color: var(--navy); }
+.size-track { position: relative; height: 18px; border-radius: 6px; background: var(--paper); }
+.size-bar { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 6px; }
+.bar-trap { background: var(--bad); } .bar-pattern { background: var(--teal); }
+.bar-lazy { background: repeating-linear-gradient(45deg, #d7ece8, #d7ece8 4px, #b5dbd4 4px, #b5dbd4 8px); border-radius: 0 6px 6px 0; }
+.size-budget { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--navy); }
+.size-n { font: 700 .86rem var(--font-mono); text-align: right; }
+.size-legend { margin: .2rem 0 0; font-size: .76rem; color: var(--slate-strong); display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.key { display: inline-block; width: 12px; height: 10px; border-radius: 2px; }
+.key-lazy { background: #b5dbd4; } .key-budget { width: 2px; height: 12px; background: var(--navy); }
+.shop { border: 1px solid var(--rule); border-radius: 12px; background: var(--white); overflow: hidden; }
+.shop-nav { display: flex; flex-wrap: wrap; gap: .2rem; padding: .4rem; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.shop-nav a { padding: .35rem .7rem; border-radius: 8px; text-decoration: none; color: var(--navy); font-size: .86rem; font-weight: 600; }
+.shop-nav a.active { background: var(--navy); color: var(--white); }
+.shop-nav .nav-checkout { margin-left: auto; }
+.shop-nav a:focus-visible { outline: 3px solid var(--saffron); outline-offset: 1px; }
+.shop-page { padding: .9rem; min-height: 180px; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .6rem; }
+.tiles a { display: grid; gap: .2rem; padding: .7rem; border: 1px solid var(--rule); border-radius: 10px; text-decoration: none; color: var(--navy); font-size: .86rem; }
+.tiles span { font-family: var(--font-mono); color: var(--slate-strong); }
+.product h3 { margin: 0 0 .3rem; color: var(--navy); }
+.product p { margin: 0 0 .5rem; font-size: .9rem; }
+.product-price { font: 700 1.1rem var(--font-mono); }
+.product .btn { display: inline-block; text-decoration: none; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem .8rem; }
+.field { display: grid; gap: .2rem; font-size: .82rem; font-weight: 600; color: var(--navy); }
+.field:last-of-type { grid-column: 1 / -1; }
+.field input { font: inherit; font-weight: 400; padding: .45rem .6rem; border: 1px solid var(--rule); border-radius: 8px; }
+.field input[aria-invalid='true'] { border-color: var(--bad); }
+.field input:focus-visible { outline: 3px solid var(--saffron); outline-offset: 1px; }
+.field-err { color: var(--bad); font-weight: 500; }
+.btn-submit { grid-column: 1 / -1; justify-self: start; }
+.form-done { margin: 0; }
+@media (max-width: 640px) { .seg-key { display: none; } .size-row { grid-template-columns: 1fr 64px; } .size-name { grid-column: 1 / -1; } .form { grid-template-columns: 1fr; } }

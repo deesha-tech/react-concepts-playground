@@ -46,6 +46,12 @@ export const EPISODES: SeriesEpisode[] = [
   { n: 36, slug: '36-trigger-render-commit', title: 'Trigger → Render → Commit', category: 'Rendering & performance', pattern: 'Render is a function call; commit is the DOM', file: 'src/Helpdesk.tsx' },
   { n: 37, slug: '37-render-is-not-paint', title: 'Rendered, But Nothing Changed', category: 'Rendering & performance' },
   { n: 38, slug: '38-use-hook-suspense', title: 'Goodbye useEffect Fetching', category: 'Data fetching', pattern: 'Read promises with use()', file: 'src/UseProduct.tsx' },
+  { n: 45, slug: '45-five-searches', title: 'Five Searches for One Word', category: 'Data fetching', pattern: 'Debounce, cancel, keep it in the URL', file: 'src/DebouncedSearch.tsx' },
+  { n: 46, slug: '46-two-orders', title: 'Two Orders from One Click', category: 'Data fetching', pattern: 'Idempotency keys', file: 'src/IdempotentCheckout.tsx' },
+  { n: 47, slug: '47-no-token-in-browser', title: 'No Token in the Browser', category: 'Data fetching', pattern: 'httpOnly session cookie + CSRF token', file: 'src/CookieSession.tsx' },
+  { n: 48, slug: '48-three-countries', title: 'One Shop, Three Countries', category: 'UI, routing & testing', pattern: 'Store in the URL, Intl for formats', file: 'src/stores.ts' },
+  { n: 49, slug: '49-every-page-pays', title: 'The Chunk Every Page Downloads', category: 'Rendering & performance', pattern: 'Lazy-load heavy code, enforce a budget', file: 'src/pages/Checkout.tsx' },
+  { n: 50, slug: '50-deploy-refused', title: 'Deploy Refused', category: 'UI, routing & testing', pattern: 'An end-to-end journey as a CI gate', file: 'e2e/journey.spec.ts' },
 ];
 
 export const isLive = (ep: SeriesEpisode): boolean => Boolean(ep.file);

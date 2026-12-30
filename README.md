@@ -80,6 +80,12 @@ Every example shows a **Trap** (the code that looks fine but breaks) and a **Pat
 | Read promises with use() | Fetching in `useEffect`: render empty first, then hand-written data, loading and error state | Create the promise outside render, read it with `use()`, wait with `<Suspense>`, catch with an error boundary; never create it inside the component | [Ep 38](examples/38-use-hook-suspense) |
 | Form actions | `onSubmit` + useState for loading and error: the button posts twice, an old error never clears | `<form action>` with `useActionState`, `useFormStatus` on the button, `useOptimistic` for instant feedback | [Ep 29](examples/29-react19-actions) |
 | Render is a function call; commit is the DOM | "It re-rendered, so it repainted": treating every render as expensive | A setter triggers a render; React compares and commits only the differences, so measure the commit, not the render count | [Ep 36](examples/36-trigger-render-commit) |
+| Debounce, cancel, keep it in the URL | A request per keystroke with no cleanup: "k" lands last and overwrites "kurta"; refresh loses the search | `useDebouncedValue` + `AbortController` in the effect cleanup; `q`, filters and page in `useSearchParams` | [Ep 45](examples/45-five-searches) |
+| Idempotency keys | A double-click or a retry after a timeout posts the order twice | One `Idempotency-Key` per checkout attempt, sent on every try; the server returns the same order for a repeated key; button disabled while pending | [Ep 46](examples/46-two-orders) |
+| httpOnly session cookie + CSRF token | The token in `localStorage`, readable by any injected script | The server sets an `HttpOnly; Secure; SameSite` session cookie; writes send an `X-CSRF-Token` header | [Ep 47](examples/47-no-token-in-browser) |
+| Store in the URL, Intl for formats | The store in component state; prices glued as symbol + `toFixed(2)` | `/:store` route param; `Intl.NumberFormat` and `Intl.DateTimeFormat` with the store's locale and currency | [Ep 48](examples/48-three-countries) |
+| Lazy-load heavy code, enforce a budget | A validation library imported at the top of a shared module lands in every page's first load | `import()` on the form route, plus a build-manifest budget check that fails the build | [Ep 49](examples/49-every-page-pays) |
+| An end-to-end journey as a CI gate | A renamed API field disables "Add to cart"; types and build still pass | A Playwright journey with role locators; the deploy job `needs:` the e2e job | [Ep 50](examples/50-deploy-refused) |
 
 ## ▶️ How to play with an example in StackBlitz
 

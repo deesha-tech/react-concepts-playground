@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        example: [01-race-conditions, 08-keys-in-lists, 19-loaders-vs-useeffect, 29-react19-actions, 36-trigger-render-commit, 38-use-hook-suspense]
+        example: [01-race-conditions, 08-keys-in-lists, 19-loaders-vs-useeffect, 29-react19-actions, 36-trigger-render-commit, 38-use-hook-suspense, 45-five-searches, 46-two-orders, 47-no-token-in-browser, 48-three-countries, 49-every-page-pays, 50-deploy-refused]
     defaults:
       run:
         working-directory: examples/${{ matrix.example }}

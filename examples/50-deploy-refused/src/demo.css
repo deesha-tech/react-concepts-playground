@@ -1,0 +1,42 @@
+/* Styles for this example. Brand chrome lives in shell/shell.css. */
+.demo-note { margin: 0; padding: .7rem 1rem; font-size: .88rem; border-top: 1px solid var(--rule); background: #fbfaf7; }
+.split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.panel-title { margin: 0 0 .5rem; font: 700 .72rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--slate-strong); }
+.shop { border: 1px solid var(--rule); border-radius: 12px; background: var(--white); overflow: hidden; }
+.shop-nav { display: flex; justify-content: space-between; align-items: center; padding: .5rem .7rem; background: var(--navy); }
+.shop-nav a { color: var(--white); text-decoration: none; font-weight: 700; font-size: .88rem; }
+.shop-cart { padding: .25rem .6rem; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; }
+.shop-nav a:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+.shop-page { padding: .9rem; min-height: 220px; }
+.shop-page h2 { margin: 0 0 .4rem; font-size: 1.1rem; color: var(--navy); }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.tiles a { display: flex; justify-content: space-between; gap: .5rem; padding: .6rem .7rem; border: 1px solid var(--rule); border-radius: 10px; text-decoration: none; color: var(--navy); font-size: .88rem; }
+.tiles span { font-family: var(--font-mono); color: var(--slate-strong); }
+.product p { margin: 0 0 .5rem; font-size: .9rem; }
+.product-price { font: 700 1.05rem var(--font-mono); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.lines { list-style: none; margin: 0 0 .4rem; padding: 0; }
+.lines li { display: flex; justify-content: space-between; padding: .3rem 0; border-bottom: 1px solid var(--rule); font-size: .88rem; }
+.lines-total { font-weight: 700; margin: 0 0 .6rem; }
+.form { display: grid; gap: .5rem; }
+.field { display: grid; gap: .2rem; font-size: .82rem; font-weight: 600; color: var(--navy); }
+.field input { font: inherit; font-weight: 400; padding: .45rem .6rem; border: 1px solid var(--rule); border-radius: 8px; }
+.field input:focus-visible { outline: 3px solid var(--saffron); outline-offset: 1px; }
+.form .btn { justify-self: start; }
+.pipeline { border: 1px solid var(--navy); border-radius: 12px; padding: .75rem; background: #f3f5f9; }
+.stages { list-style: none; margin: 0 0 .7rem; padding: 0; display: grid; gap: .35rem; }
+.stage { display: grid; grid-template-columns: 1fr auto; padding: .45rem .6rem; border-radius: 8px; background: var(--white); border: 1px solid var(--rule); border-left: 4px solid var(--rule); }
+.stage b { font-size: .86rem; color: var(--navy); }
+.stage span { grid-column: 1; font-size: .74rem; color: var(--slate-strong); }
+.stage i { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 700 .74rem var(--font-mono); font-style: normal; color: var(--slate-strong); text-transform: uppercase; }
+.stage.ok { border-left-color: var(--ok); } .stage.ok i { color: var(--ok); }
+.stage.bad { border-left-color: var(--bad); } .stage.bad i { color: var(--bad); }
+.stage.run { border-left-color: var(--saffron); } .stage.run i { color: var(--saffron-ink); }
+.btn-gate { width: 100%; }
+.gate-msg { margin: .6rem 0 0; font-size: .84rem; }
+.gate-note { margin: .6rem 0 0; font-size: .76rem; color: var(--slate-strong); }
+.gate-note code { font: .74rem var(--font-mono); }
+.views { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem .8rem; }
+.view-btn { font-size: .8rem; }
+.view-btn[aria-pressed='true'] { background: var(--navy); color: var(--white); border-color: var(--navy); }
+@media (max-width: 760px) { .split { grid-template-columns: 1fr; } .seg-key { display: none; } }
